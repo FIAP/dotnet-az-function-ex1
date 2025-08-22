@@ -1,0 +1,67 @@
+# Azure Function - Exemplos de Requisições HTTP
+# Use este arquivo no VS Code com a extensão REST Client
+# Ou copie e cole os comandos curl no terminal
+
+### 1. Requisição GET simples
+GET http://localhost:7071/api/HttpTriggerExample
+
+###
+
+### 2. Requisição GET com parâmetro name
+GET http://localhost:7071/api/HttpTriggerExample?name=ThiagoAdriano
+
+###
+
+### 3. Requisição GET com nome composto
+GET http://localhost:7071/api/HttpTriggerExample?name=Thiago Adriano da Silva
+
+###
+
+### 4. Requisição POST com JSON básico
+POST http://localhost:7071/api/HttpTriggerExample
+Content-Type: application/json
+
+{
+  "name": "Thiago Adriano",
+  "curso": "FIAP - Serverless",
+  "aula": 4
+}
+
+###
+
+### 5. Requisição POST com dados mais complexos
+POST http://localhost:7071/api/HttpTriggerExample
+Content-Type: application/json
+
+{
+  "name": "Juliana Santos",
+  "idade": 39,
+  "profissao": "Desenvolvedora",
+  "tecnologias": [".NET", "Azure", "Serverless"],
+  "projeto": {
+    "nome": "Azure Functions Example",
+    "versao": "1.0.0",
+    "framework": ".NET 8"
+  },
+  "ativo": true
+}
+
+###
+
+### 6. Requisição POST sem dados (corpo vazio)
+POST http://localhost:7071/api/HttpTriggerExample
+Content-Type: application/json
+
+{}
+
+###
+
+### 7. Requisição POST com JSON inválido (para testar tratamento de erro)
+POST http://localhost:7071/api/HttpTriggerExample
+Content-Type: application/json
+
+{
+  "name": "Teste JSON Inválido"
+  // comentário inválido em JSON
+  "erro": 
+
